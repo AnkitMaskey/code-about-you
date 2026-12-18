@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyrics Animation</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    height:100dvh;
+    overflow:hidden;
+    background:#02050c;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Consolas,'Courier New',monospace;
+}
+
+.bg{
+    position:fixed;
+    inset:-15%;
+    background:
+    radial-gradient(ellipse at 50% 60%,#142e78 0%,transparent 35%),
+    radial-gradient(ellipse at 20% 25%,#0c3150 0%,transparent 35%),
+    radial-gradient(ellipse at 80% 85%,#321354 0%,transparent 40%),
+    #02050c;
+    animation:bgMove 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove{
+    to{transform:scale(1.15) translate(1%,-2%)}
+}
+
+.light{
+    position:fixed;
+    width:340px;
+    height:340px;
+    left:50%;
+    top:65%;
+    background:#244cff;
+    filter:blur(145px);
+    opacity:.24;
+    animation:pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse{
+    to{opacity:.4;scale:1.3}
+}
+
+#particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.particle{
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:#c9e3ff;
+    box-shadow:0 0 9px #69a9ff;
+    animation:glow var(--speed) ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{opacity:.05;transform:scale(.5)}
+    to{opacity:.9;transform:scale(1.7)}
+}
+
+.scene{
+    position:relative;
+    width:100%;
+    height:410px;
+    overflow:hidden;
+    z-index:2;
+}
+
+.track{
+    position:absolute;
+    width:100%;
+    top:0;
+    transition:transform 1.15s cubic-bezier(.22,.75,.2,1);
+}
+
+.line{
+    width:100%;
+    min-height:58px;
+    display:flex;
+    align-items:center;
+    padding:0 5%;
+    white-space:nowrap;
+    font-size:clamp(14px,3.5vw,26px);
+    letter-spacing:-.7px;
+    opacity:.2;
+    filter:blur(2.6px);
+    transition:all 1s ease;
+}
+
+.num{
+    width:35px;
+    flex-shrink:0;
+    font-size:12px;
+    color:#7890b5;
+}
+
+.blue{color:#86bafa}
+.yellow{color:#ffd16a}
+.pink{color:#d79be9}
+.green{color:#88e0c4}
+.white{color:#dceaff}
+.comment{color:#6683b0}
+
+.line.active{
+    min-height:66px;
+    opacity:1;
+    filter:blur(0);
+    background:linear-gradient(90deg,transparent,#2455a955 25%,#2856a977 75%,transparent);
+    border-top:1px solid #78aaff88;
+    border-bottom:1px solid #78aaff88;
+    box-shadow:0 0 30px #276aff25,inset 0 0 35px #3a7fff18;
+}
+
+.line.active .blue{
+    text-shadow:0 0 16px #75baff99;
+}
+
+.line.active .yellow{
+    text-shadow:0 0 16px #ffd16a99;
+}
+
+.line.active .pink{
+    text-shadow:0 0 16px #d79be999;
+}
+
+.scan{
+    position:absolute;
+    width:100%;
+    height:1px;
+    top:50%;
+    background:linear-gradient(90deg,transparent,#83baff88,transparent);
+    box-shadow:0 0 16px #438cff;
+    z-index:3;
+    pointer-events:none;
+    animation:scan 5s ease-in-out infinite alternate;
+}
+
+@keyframes scan{
+    from{transform:translateY(-170px);opacity:.15}
+    to{transform:translateY(170px);opacity:.7}
+}
+
+.edge{
+    position:absolute;
+    inset:0;
+    z-index:4;
+    pointer-events:none;
+    background:linear-gradient(180deg,#02050c 0%,#02050c99 12%,transparent 34%,transparent 70%,#02050cbb 100%);
+}
+
+@media(max-height:650px){
+    .scene{height:340px}
+    .line{min-height:49px}
+    .line.active{min-height:58px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="light"></div>
+<div id="particles"></div>
+
+<div class="scene">
+
+<div class="track" id="track">
+
+    <div class="line">
+        <span class="num">01</span>
+        <span class="pink">function</span>&nbsp;
+        <span class="yellow">aboutYou</span>
+        <span class="white">() {</span>
+    </div>
+
+    <div class="line">
+        <span class="num">02</span>
+        <span class="blue">You and I</span>
+        <span class="comment">&nbsp;(Don't let go)</span>
+    </div>
+
+    <div class="line">
+        <span class="num">03</span>
+        <span class="blue">We're alive</span>
+        <span class="comment">&nbsp;(Don't let go)</span>
+    </div>
+
+    <div class="line">
+        <span class="num">04</span>
+        <span class="blue">With nothing to do, I could lay and just look in your eyes</span>
+    </div>
+
+    <div class="line">
+        <span class="num">05</span>
+        <span class="blue">Wait</span>
+        <span class="comment">&nbsp;(Don't let go)</span>
+    </div>
+
+    <div class="line">
+        <span class="num">06</span>
+        <span class="blue">And pretend</span>
+        <span class="comment">&nbsp;(Don't let go, oh)</span>
+    </div>
+
+    <div class="line">
+        <span class="num">07</span>
+        <span class="blue">Hold on and hope that we'll find our way back in the end</span>
+    </div>
+
+    <div class="line">
+        <span class="num">08</span>
+        <span class="comment">(In the end)</span>
+    </div>
+
+    <div class="line">
+        <span class="num">09</span>
+        <span class="comment">// </span>
+        <span class="yellow">Ankit Maskey</span>
+    </div>
+
+</div>
+
+<div class="scan"></div>
+<div class="edge"></div>
+
+</div>
+
+<script>
+
+// PARTICLES
+const particles = document.getElementById('particles');
+
+for(let i=0;i<110;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    p.style.setProperty('--speed',(2+Math.random()*5)+'s');
+    p.style.animationDelay=Math.random()*5+'s';
+    particles.appendChild(p);
+}
+
+// LYRICS TIMING CONTROLS
+// Change these numbers to adjust each lyric.
+// 1000 = 1 second | 5000 = 5 seconds
+
+const timings = [
+    3000,  // 01 - function aboutYou
+    4110,  // 02 - You and I
+    6130,  // 03 - We're alive
+    10250,  // 04 - With nothing to do...
+    4120,  // 05 - Wait
+    5870,  // 06 - And pretend
+    5600,  // 07 - Hold on and hope...
+    2500,  // 08 - In the end
+    4500   // 09 - Ankit Maskey
+];
+
+// ANIMATION
+const track=document.getElementById('track');
+const lines=[...document.querySelectorAll('.line')];
+
+let index=0;
+
+function animateCode(){
+
+    lines.forEach(line=>{
+        line.classList.remove('active');
+    });
+
+    const active=lines[index];
+    active.classList.add('active');
+
+    const sceneHeight=document.querySelector('.scene').clientHeight;
+
+    track.style.transform=
+    `translateY(${sceneHeight/2-active.offsetTop-active.offsetHeight/2}px)`;
+
+    const duration=timings[index];
+
+    index=(index+1)%lines.length;
+
+    setTimeout(animateCode,duration);
+}
+
+animateCode();
+
+</script>
+
+</body>
+</html>
